@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة عقد قران معاذ وطيبة (نسخة خفيفة)</title>
+<style>
+  /* تصميم بسيط جداً يحاكي مواقع بدايات الألفية ورسومات الرسام */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #D4D0C8;
+    font-family: Tahoma, Arial, sans-serif;
+    color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    padding: 10px;
+  }
+
+  #box {
+    width: 100%;
+    max-width: 420px;
+    min-height: 540px;
+    background-color: #FFFDF0;
+    border: 4px outset #999999;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* شريط علوي بسيط */
+  .top-bar {
+    background-color: #003366;
+    color: #FFFFFF;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px inset #666666;
+  }
+
+  .progress-wrap {
+    margin-top: 8px;
+    width: 100%;
+  }
+
+  progress {
+    width: 100%;
+    height: 14px;
+  }
+
+  /* الشرائح */
+  .slide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px 8px;
+    flex: 1;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  h1 {
+    font-size: 24px;
+    color: #800000;
+    margin: 10px 0;
+    text-decoration: underline;
+  }
+
+  h2 {
+    font-size: 20px;
+    color: #003366;
+    margin: 8px 0;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 6px 0;
+  }
+
+  .highlight {
+    background-color: #FFFF00;
+    color: #800000;
+    font-weight: bold;
+    padding: 1px 5px;
+    border: 1px dashed #000000;
+  }
+
+  /* إطار رسومات الرسام */
+  .paint-box {
+    width: 160px;
+    height: 130px;
+    background-color: #FFFFFF;
+    border: 2px inset #888888;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* حقل الإدخال والأزرار الكلاسيكية */
+  input[type="tel"] {
+    width: 85%;
+    padding: 8px;
+    font-size: 18px;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    text-align: center;
+    direction: ltr;
+    border: 3px inset #888888;
+    background-color: #FFFFFF;
+    margin: 10px 0;
+  }
+
+  .btn {
+    background-color: #E0E0E0;
+    color: #000000;
+    border: 3px outset #FFFFFF;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Tahoma, Arial, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin: 6px 4px;
+  }
+
+  .btn:active {
+    border-style: inset;
+  }
+
+  .btn-primary {
+    background-color: #006633;
+    color: #FFFFFF;
+  }
+
+  .btn-link {
+    background-color: #003366;
+    color: #FFFFCC;
+  }
+
+  .err {
+    color: #CC0000;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 18px;
+  }
+
+  /* بطاقات بسيطة */
+  .simple-card {
+    width: 100%;
+    background-color: #F4F4F4;
+    border: 2px solid #666666;
+    padding: 10px;
+    margin: 8px 0;
+  }
+
+  .verse-box {
+    background-color: #E8F5E9;
+    border: 2px dashed #2E7D32;
+    padding: 12px;
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 10px 0;
+  }
+
+  .cd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background-color: #FFFFFF;
+  }
+
+  .cd-table th, .cd-table td {
+    border: 1px solid #000000;
+    padding: 5px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .cd-table td {
+    font-size: 18px;
+    font-weight: bold;
+    color: #800000;
+  }
+
+  /* شريط التنقل السفلي */
+  .nav-bar {
+    border-top: 2px groove #CCCCCC;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* شاشة غير المدعو */
+  #nope {
+    display: none;
+    background-color: #FFEEEE;
+    border: 3px solid #CC0000;
+    padding: 16px;
+    text-align: center;
+    margin: auto 0;
+  }
+
+  #nope.show {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div id="box">
+  <!-- الشريط العلوي -->
+  <div>
+    <div class="top-bar">
+      <span>دعوة عقد قران: معاذ وطيبة</span>
+      <span id="stepTxt">1 / 12</span>
+    </div>
+    <div class="progress-wrap">
+      <progress id="progBar" value="1" max="12"></progress>
+    </div>
+  </div>
+
+  <!-- 0: الغلاف -->
+  <div class="slide active">
+    <p style="font-size:14px;color:#555;">بسم الله الرحمن الرحيم</p>
+    <div class="paint-box">
+      <!-- رسمة بسيطة جداً بالرسام -->
+      <svg width="120" height="100" viewBox="0 0 120 100">
+        <rect x="10" y="10" width="100" height="80" fill="#FFFFCC" stroke="#000" stroke-width="3"/>
+        <text x="60" y="58" font-size="26" font-weight="bold" text-anchor="middle" fill="#800000">م + ط</text>
+      </svg>
+    </div>
+    <h1>دعوة عقد قران<br>معاذ &amp; طيبة</h1>
+    <p style="font-size:13px;color:#444;">(نسخة خفيفة وسريعة بدون مؤثرات)</p>
+    <button class="btn btn-primary" type="button" onclick="go(1)">اضغط هنا للبدء &raquo;</button>
+  </div>
+
+  <!-- 1: التحقق من الرقم -->
+  <div class="slide" id="gateSlide">
+    <h2>🔒 التحقق من المدعوين</h2>
+    <p>أدخل رقم هاتفك المسجل لدينا لفتح الدعوة:</p>
+    <form id="pf" style="width:100%">
+      <input id="ph" type="tel" inputmode="numeric" maxlength="16" placeholder="9XXXXXXX" aria-label="رقم الهاتف">
+      <div class="err" id="err"></div>
+      <button class="btn btn-primary" type="submit">دخول</button>
+    </form>
+  </div>
+
+  <!-- 2: الترحيب -->
+  <div class="slide">
+    <p>يا هلا ومرحبا بـ:</p>
+    <h1 id="gName">ضيفنا الكريم</h1>
+    <div class="simple-card">
+      <p>نتشرف بدعوتكم لقراءة قصتنا المختصرة وحضور حفل عقد القران.</p>
+    </div>
+    <button class="btn btn-primary" type="button" onclick="go(3)">ابدأ القصة &raquo;</button>
+  </div>
+
+  <!-- 3: الفصل الأول -->
+  <div class="slide">
+    <h2>- الفصل الأول -</h2>
+    <div class="paint-box">
+      <svg width="110" height="100" viewBox="0 0 110 100">
+        <circle cx="55" cy="50" r="32" fill="#FFCC00" stroke="#000" stroke-width="3"/>
+        <circle cx="68" cy="42" r="26" fill="#FFFFFF"/>
+        <polygon points="82,25 85,33 93,33 87,38 89,46 82,41 75,46 77,38 71,33 79,33" fill="#FF9900" stroke="#000" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <p>كان يا ما كان، شاب اسمه <span class="highlight">معاذ</span>.. معروف بطيبة قلبه وهدوئه وصدقه.</p>
+  </div>
+
+  <!-- 4: الفصل الثاني -->
+  <div class="slide">
+    <h2>- الفصل الثاني -</h2>
+    <div class="paint-box">
+      <svg width="110" height="100" viewBox="0 0 110 100">
+        <line x1="55" y1="45" x2="55" y2="92" stroke="#008000" stroke-width="4"/>
+        <circle cx="55" cy="25" r="10" fill="#FF6699" stroke="#000" stroke-width="2"/>
+        <circle cx="40" cy="38" r="10" fill="#FF6699" stroke="#000" stroke-width="2"/>
+        <circle cx="70" cy="38" r="10" fill="#FF6699" stroke="#000" stroke-width="2"/>
+        <circle cx="45" cy="52" r="10" fill="#FF6699" stroke="#000" stroke-width="2"/>
+        <circle cx="65" cy="52" r="10" fill="#FF6699" stroke="#000" stroke-width="2"/>
+        <circle cx="55" cy="40" r="9" fill="#FFFF00" stroke="#000" stroke-width="2"/>
+      </svg>
+    </div>
+    <p>وكانت هناك <span class="highlight">طيبة</span>.. اسم على مسمى، أخلاق عالية وروح جميلة.</p>
+  </div>
+
+  <!-- 5: الفصل الثالث -->
+  <div class="slide">
+    <h2>- الفصل الثالث -</h2>
+    <div class="paint-box">
+      <svg width="120" height="100" viewBox="0 0 120 100">
+        <line x1="15" y1="80" x2="55" y2="45" stroke="#003366" stroke-width="4"/>
+        <line x1="105" y1="80" x2="65" y2="45" stroke="#800000" stroke-width="4"/>
+        <text x="60" y="42" font-size="28" text-anchor="middle">❤️</text>
+      </svg>
+    </div>
+    <p>التقت خطواتهما بقدر جميل، ووجد كل منهما الراحة مع الآخر رغم أي صعوبات في الطريق.</p>
+  </div>
+
+  <!-- 6: الفصل الرابع -->
+  <div class="slide">
+    <h2>- الفصل الرابع -</h2>
+    <div class="paint-box">
+      <svg width="130" height="100" viewBox="0 0 130 100">
+        <circle cx="50" cy="55" r="20" fill="none" stroke="#CC9900" stroke-width="5"/>
+        <circle cx="80" cy="55" r="20" fill="none" stroke="#CC9900" stroke-width="5"/>
+        <polygon points="80,25 88,33 80,41 72,33" fill="#66CCFF" stroke="#000" stroke-width="2"/>
+      </svg>
+    </div>
+    <p>واليوم يجتمع حرف <span class="highlight">م</span> وحرف <span class="highlight">ط</span> ليُعقد القران وتبدأ حياتهما الجديدة معاً.</p>
+  </div>
+
+  <!-- 7: الآية الكريمة -->
+  <div class="slide">
+    <p style="font-weight:bold;color:#006633;">قال تعالى:</p>
+    <div class="verse-box">
+      ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+    </div>
+    <p style="font-size:13px;">[سورة الروم - الآية 21]</p>
+  </div>
+
+  <!-- 8: نص الدعوة -->
+  <div class="slide">
+    <h2>تتشرف عائلتا</h2>
+    <div class="simple-card">
+      <p><strong>عائلة عبدالله محمد آل عبدالسلام</strong></p>
+      <p>و</p>
+      <p><strong>عائلة محمد فاضل السناني</strong></p>
+    </div>
+    <p>بدعوتكم لحضور حفل عقد قران</p>
+    <h1>معاذ &amp; طيبة</h1>
+  </div>
+
+  <!-- 9: الزمان والعد التنازلي -->
+  <div class="slide">
+    <h2>📅 الزمان والوقت</h2>
+    <div class="simple-card">
+      <p><strong>يوم الجمعة: 18 ديسمبر 2026</strong></p>
+      <p>الموافق 9 رجب 1448هـ</p>
+      <p style="color:#800000;font-weight:bold;">⏰ الساعة 9:00 مساءً</p>
+    </div>
+    <table class="cd-table" id="cd">
+      <tr><th>يوم</th><th>ساعة</th><th>دقيقة</th><th>ثانية</th></tr>
+      <tr><td id="cdD">0</td><td id="cdH">00</td><td id="cdM">00</td><td id="cdS">00</td></tr>
+    </table>
+    <a class="btn btn-link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D9%85%D8%B9%D8%A7%D8%B0%20%D9%88%D8%B7%D9%8A%D8%A8%D8%A9&dates=20261218T170000Z/20261218T190000Z&details=%D9%86%D8%AA%D8%B4%D8%B1%D9%81%20%D8%A8%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85%20%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D9%85%D8%B9%D8%A7%D8%B0%20%D9%88%D8%B7%D9%8A%D8%A8%D8%A9%20https%3A%2F%2Fmaps.app.goo.gl%2Fou8Ydjt6usBPLUcW9&location=%D9%82%D8%B5%D8%B1%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%8C%20%D8%B5%D8%AD%D9%85">إضافة للتقويم</a>
+  </div>
+
+  <!-- 10: المكان -->
+  <div class="slide">
+    <h2>📍 المكان</h2>
+    <h1 style="margin:4px 0;">قصر العلم</h1>
+    <p>صحم - سلطنة عُمان</p>
+    <div class="paint-box" style="width:220px;height:110px;">
+      <!-- خريطة كروكية بالرسام -->
+      <svg width="210" height="100" viewBox="0 0 210 100">
+        <rect width="210" height="100" fill="#E6F2E6"/>
+        <line x1="0" y1="65" x2="210" y2="55" stroke="#888" stroke-width="8"/>
+        <line x1="105" y1="0" x2="105" y2="100" stroke="#888" stroke-width="6"/>
+        <circle cx="105" cy="58" r="9" fill="#FF0000" stroke="#000" stroke-width="2"/>
+        <text x="105" y="42" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">قصر العلم هنا</text>
+      </svg>
+    </div>
+    <a class="btn btn-link" href="https://maps.app.goo.gl/ou8Ydjt6usBPLUcW9" target="_blank" rel="noopener">افتح الخريطة (Google Maps)</a>
+  </div>
+
+  <!-- 11: الختام -->
+  <div class="slide">
+    <h2>بارك الله لهما وبارك عليهما وجمع بينهما في خير</h2>
+    <div class="simple-card">
+      <p>حضوركم يسعدنا ويشرفنا.</p>
+      <p><strong>معاذ &amp; طيبة</strong></p>
+      <p style="font-size:13px;">الجمعة 18 ديسمبر 2026 · قصر العلم، صحم</p>
+      <p id="waitFor" style="color:#006633;font-weight:bold;margin-top:6px;"></p>
+    </div>
+    <button class="btn" type="button" onclick="go(2)">إعادة قراءة الدعوة</button>
+  </div>
+
+  <!-- شاشة غير المدعو -->
+  <div id="nope">
+    <p style="font-size:42px;">⛔</p>
+    <h2 style="color:#CC0000;">عفواً.. انته ما معزوم!</h2>
+    <p>رقمك غير موجود في قائمة المدعوين المسجلة لدينا.</p>
+    <button class="btn" type="button" id="retry">جرّب رقماً آخر</button>
+  </div>
+
+  <!-- أزرار التنقل السفلية -->
+  <div class="nav-bar" id="navBar">
+    <button class="btn" id="prevBtn" type="button" onclick="go(cur - 1)">&laquo; السابق</button>
+    <span style="font-size:12px;color:#555;">تنقّل بالأزرار</span>
+    <button class="btn btn-primary" id="nextBtn" type="button" onclick="go(cur + 1)">التالي &raquo;</button>
+  </div>
+</div>
+
+<script>
+/* قائمة المدعوين المشفرة */
+const GUESTS = {
+"24gf2strz7m":"أسماء خميس",
+"1ml42psqbnp":"اسيا خميس",
+"15g174w50fq":"شيخة خميس",
+"oqim22x1g1":"زمزم خميس",
+"236uytye46f":"موزة علي",
+"1zzfu6gzyrq":"حفصة خميس",
+"1qxq5shd2oe":"فاطمة خميس",
+"2anqaykjaq3":"زينب علي",
+"l9fkzm95vm":"فاطمة مصبح",
+"271x6ki9dau":"السيدة بسملة",
+"1d1qhdqq5t4":"عفراء",
+"2e07f8n3row":"رحيمة",
+"1ja6y7gm3am":"السيدة عائشة",
+"1tnl6hb4qz":"السيدة شمسة"
+};
+
+const $ = id => document.getElementById(id);
+const slides = [...document.querySelectorAll('.slide')];
+const N = slides.length;
+const GATE = 1;
+let cur = 0;
+let ok = false;
+
+function updateUI() {
+  slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+  $('stepTxt').textContent = (cur + 1) + ' / ' + N;
+  $('progBar').value = cur + 1;
+  $('prevBtn').style.visibility = cur > 0 ? 'visible' : 'hidden';
+  $('nextBtn').style.visibility = (cur < N - 1 && !(cur === GATE && !ok)) ? 'visible' : 'hidden';
+}
+
+function go(n) {
+  if (n < 0 || n >= N) return;
+  if (n > GATE && !ok) {
+    n = GATE;
+  }
+  cur = n;
+  updateUI();
+}
+
+/* التحقق من رقم الهاتف */
+const SALT = 'mq-2026:';
+const cyrb53 = (str, seed = 0) => {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) {
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+  h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+  h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+};
+
+function norm(v) {
+  let d = v
+    .replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632)
+    .replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776)
+    .replace(/\D/g, '');
+  if (d.startsWith('00968')) d = d.slice(5);
+  else if (d.startsWith('968') && d.length === 11) d = d.slice(3);
+  return d;
+}
+
+$('pf').addEventListener('submit', e => {
+  e.preventDefault();
+  $('err').textContent = '';
+  const d = norm($('ph').value);
+  if (d.length !== 8) {
+    $('err').textContent = 'الرقم يتكون من 8 أرقام!';
+    return;
+  }
+  const name = GUESTS[cyrb53(SALT + d).toString(36)];
+  if (!name) {
+    slides[cur].classList.remove('active');
+    $('navBar').style.display = 'none';
+    $('nope').classList.add('show');
+    return;
+  }
+  ok = true;
+  $('gName').textContent = name;
+  $('waitFor').textContent = 'بانتظار حضوركم يا ' + name;
+  go(GATE + 1);
+});
+
+$('retry').addEventListener('click', () => {
+  $('nope').classList.remove('show');
+  $('navBar').style.display = 'flex';
+  $('ph').value = '';
+  updateUI();
+});
+
+/* العد التنازلي */
+const target = new Date('2026-12-18T21:00:00+04:00').getTime();
+function tick() {
+  const d = Math.max(0, target - Date.now());
+  $('cdD').textContent = Math.floor(d / 864e5);
+  $('cdH').textContent = String(Math.floor(d / 36e5 % 24)).padStart(2, '0');
+  $('cdM').textContent = String(Math.floor(d / 6e4 % 60)).padStart(2, '0');
+  $('cdS').textContent = String(Math.floor(d / 1e3 % 60)).padStart(2, '0');
+  if (d === 0) $('cd').innerHTML = '<tr><td><strong>اليوم يوم الفرح!</strong></td></tr>';
+}
+tick();
+setInterval(tick, 1000);
+updateUI();
+</script>
+</body>
+</html>
